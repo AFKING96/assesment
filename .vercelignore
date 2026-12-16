@@ -1,0 +1,13 @@
+# Exclude Python backend and all ML/audio artifacts from Vercel
+backend/
+backend/.venv/
+backend/venv/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+*.log
+.env
+.env.local
+.pytest_cache/
+node_modules/
+frontend/node_modules/

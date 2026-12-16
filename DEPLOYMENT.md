@@ -8,17 +8,19 @@ Veritas English uses a **split architecture**:
 
 ---
 
-## A. Vercel Frontend Deployment
+## A. Vercel Frontend Deployment (Frontend Only)
 
 1. Import the GitHub repository into **Vercel**.
-2. Set **Root Directory** to `frontend`.
-3. **Build & Output Settings** (auto-detected by Vite):
+2. Set **Root Directory** to `frontend` *(recommended so Vercel never scans `backend/`)*:
+   - Framework Preset: `Vite`
+   - Install Command: `npm install`
    - Build Command: `npm run build`
    - Output Directory: `dist`
-4. Add Environment Variable in **Vercel → Project Settings → Environment Variables**:
+   - *(Note: Root `.vercelignore` and `vercel.json` also exclude `backend/` and `backend/.venv/` as a safety net if Root Directory is left at `.`.)*
+3. Add Environment Variable in **Vercel → Project Settings → Environment Variables**:
    - `VITE_API_BASE_URL` = `https://YOUR-BACKEND-DOMAIN` *(no trailing slash)*
    - **Never** add `EXTERNAL_AI_API_KEY` or any secret to `VITE_*` variables.
-5. Redeploy after setting `VITE_API_BASE_URL` (Vite bakes `VITE_*` variables into the bundle at build time).
+4. Redeploy after setting `VITE_API_BASE_URL` (Vite bakes `VITE_*` variables into the bundle at build time).
 
 ---
 
