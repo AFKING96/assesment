@@ -9,7 +9,8 @@ import type {
   SpeakingEvaluationResult,
 } from '@/types/assessment'
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || ''
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) || ''
+const API_BASE = RAW_API_BASE.trim().replace(/\/+$/, '')
 
 export type ApiErrorKind = 'offline' | 'timeout' | 'processing'
 
@@ -26,6 +27,13 @@ export class ApiError extends Error {
 }
 
 async function requestJson<T>(url: string, init?: RequestInit, timeoutMs = 15000): Promise<T> {
+  if (import.meta.env.PROD && !API_BASE) {
+    throw new ApiError(
+      'Production backend URL is not configured (VITE_API_BASE_URL is missing). Set VITE_API_BASE_URL to your deployed FastAPI HTTPS URL in Vercel.',
+      'offline',
+    )
+  }
+
   const controller = new AbortController()
   const timer = window.setTimeout(() => controller.abort(), timeoutMs)
 
@@ -40,11 +48,18 @@ async function requestJson<T>(url: string, init?: RequestInit, timeoutMs = 15000
         const body = await resp.json()
         if (body?.detail) detail = String(body.detail)
       } catch {
-        // Non-JSON error (e.g., Vite proxy ECONNREFUSED 500/502/504 when backend is down)
+        // Non-JSON error (e.g., Vite proxy ECONNREFUSED 500/502/504 or static host 404)
+      }
+      if (!detail && resp.status === 404) {
+        throw new ApiError(
+          `Backend endpoint not found (HTTP 404 at ${API_BASE || window.location.origin}${url}). Verify VITE_API_BASE_URL points to your FastAPI backend.`,
+          'offline',
+          404,
+        )
       }
       if (!detail && (resp.status >= 500 || resp.status === 0)) {
         throw new ApiError(
-          'Backend server is offline or restarting. Start FastAPI on port 8000 and retry.',
+          'Backend server is offline or restarting. Verify your FastAPI backend is running and retry.',
           'offline',
           resp.status,
         )
