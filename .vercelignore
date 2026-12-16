@@ -1,7 +1,8 @@
-# Exclude Python backend and all ML/audio artifacts from Vercel
-backend/
+# Allow backend/app for api/index.py while excluding venvs, caches, tests, and secrets
 backend/.venv/
 backend/venv/
+backend/tests/
+backend/scripts/
 **/__pycache__/
 **/*.pyc
 **/*.pyo

@@ -158,7 +158,7 @@ async def models_status() -> ModelsStatusResponse:
         pronunciation=ModelComponentStatus(
             available=True,
             loaded=True,
-            name="librosa + CMUdict + Whisper alignment",
+            name="NumPy acoustic + CMUdict + Whisper alignment",
             device="cpu",
             detail="Acoustic clarity, pace, pauses, rhythm, word alignment, and stress proxy active. Phoneme-level forced alignment is not active.",
         ),

@@ -3,7 +3,6 @@ import logging
 import re
 from typing import Any, Dict, List, Optional, Tuple
 
-import librosa
 import numpy as np
 import pronouncing
 import soundfile as sf
@@ -21,6 +20,80 @@ HESITATION_FILLERS = {"uh", "um", "er", "ah", "erm", "hmm"}
 
 def _normalize_tokens(text: str) -> List[str]:
     return re.findall(r"[a-zA-Z']+", text.lower())
+
+
+def _frame_rms_numpy(y: np.ndarray, frame_length: int = 1024, hop_length: int = 256) -> np.ndarray:
+    """Computes centered frame-wise RMS energy in pure NumPy (matches librosa.feature.rms)."""
+    pad = frame_length // 2
+    padded = np.pad(y, (pad, pad), mode="constant")
+    if len(padded) < frame_length:
+        return np.array([float(np.sqrt(np.mean(np.square(y))))], dtype=np.float32)
+    frames = np.lib.stride_tricks.sliding_window_view(padded, frame_length)[::hop_length]
+    return np.sqrt(np.mean(np.square(frames), axis=1))
+
+
+def _yin_f0_numpy(
+    y: np.ndarray,
+    sr: int,
+    fmin: float = 70.0,
+    fmax: float = 380.0,
+    frame_length: int = 2048,
+    hop_length: int = 512,
+    trough_threshold: float = 0.1,
+) -> np.ndarray:
+    """Pure-NumPy YIN fundamental frequency (F0) estimator using FFT autocorrelation."""
+    if len(y) < frame_length or sr <= 0:
+        return np.array([], dtype=np.float32)
+    tau_min = max(1, int(sr / fmax))
+    tau_max = min(frame_length // 2, int(sr / fmin))
+    if tau_max <= tau_min:
+        return np.array([], dtype=np.float32)
+
+    frames = np.lib.stride_tricks.sliding_window_view(y, frame_length)[::hop_length]
+    w = frame_length // 2
+    f0_vals: List[float] = []
+
+    for frame in frames:
+        # Skip near-silent frames
+        if float(np.max(np.abs(frame))) < 0.01:
+            continue
+        # Difference function d(tau) via FFT
+        n_fft = 1 << (frame_length - 1).bit_length() * 2
+        n_fft = 1 << (2 * frame_length - 1).bit_length()
+        x_w = frame[:w]
+        energy_x = float(np.sum(np.square(x_w)))
+        cum_sq = np.concatenate(([0.0], np.cumsum(np.square(frame))))
+        energy_y = cum_sq[w : w + tau_max + 1] - cum_sq[: tau_max + 1]
+
+        fft_f = np.fft.rfft(frame, n=n_fft)
+        fft_xw = np.fft.rfft(x_w, n=n_fft)
+        acf = np.fft.irfft(fft_f * np.conj(fft_xw), n=n_fft)[: tau_max + 1]
+
+        d = energy_x + energy_y - 2.0 * acf
+        d[0] = 0.0
+        # Cumulative mean normalized difference (CMND)
+        cmnd = np.ones_like(d)
+        running_sum = np.cumsum(d[1:])
+        taus = np.arange(1, tau_max + 1, dtype=np.float64)
+        cmnd[1:] = np.divide(
+            d[1:] * taus,
+            running_sum,
+            out=np.ones_like(d[1:], dtype=np.float64),
+            where=running_sum > 1e-12,
+        )
+
+        sub = cmnd[tau_min : tau_max + 1]
+        below = np.where(sub < trough_threshold)[0]
+        if len(below) > 0:
+            idx = int(below[0])
+            while idx + 1 < len(sub) and sub[idx + 1] < sub[idx]:
+                idx += 1
+            tau = tau_min + idx
+        else:
+            tau = tau_min + int(np.argmin(sub))
+        if cmnd[tau] < 0.35:
+            f0_vals.append(float(sr / tau))
+    return np.array(f0_vals, dtype=np.float32)
 
 
 def extract_acoustic_metrics(wav_path: str, transcription: TranscriptionResponse) -> Dict[str, Any]:
@@ -44,17 +117,17 @@ def extract_acoustic_metrics(wav_path: str, transcription: TranscriptionResponse
             "speech_clarity_score": 0.0,
         }
 
-    # Estimate SNR from frame RMS distribution (10th percentile noise floor vs 90th percentile speech)
+    # Estimate SNR from frame RMS distribution (15th percentile noise floor vs 90th percentile speech)
     hop = 256
-    frame_rms = librosa.feature.rms(y=y, frame_length=1024, hop_length=hop)[0]
+    frame_rms = _frame_rms_numpy(y, frame_length=1024, hop_length=hop)
     rms_db_frames = 20.0 * np.log10(np.maximum(frame_rms, 1e-6))
     noise_floor_db = float(np.percentile(rms_db_frames, 15))
     speech_level_db = float(np.percentile(rms_db_frames, 90))
     snr_db = max(0.0, speech_level_db - noise_floor_db)
 
-    # Pitch (F0) variation using YIN on voiced frames
+    # Pitch (F0) variation using pure-NumPy YIN on voiced frames
     try:
-        f0 = librosa.yin(y, fmin=70.0, fmax=380.0, sr=sr, hop_length=512)
+        f0 = _yin_f0_numpy(y, sr=sr, fmin=70.0, fmax=380.0, hop_length=512)
         voiced_f0 = f0[(f0 > 75.0) & (f0 < 370.0)]
         pitch_std_hz = float(np.std(voiced_f0)) if len(voiced_f0) > 5 else 0.0
     except Exception:
