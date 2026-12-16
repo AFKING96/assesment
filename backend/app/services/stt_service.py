@@ -1,4 +1,6 @@
 import logging
+import os
+import tempfile
 import threading
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -119,12 +121,14 @@ def _get_or_load_model() -> Any:
 
         settings = get_settings()
         device, compute_type = _resolve_device(settings.whisper_device)
+        download_root = os.path.join(tempfile.gettempdir(), "whisper_cache") if os.environ.get("VERCEL") else None
         try:
             logger.info("Loading Faster-Whisper model %s on %s (%s)", settings.whisper_model, device, compute_type)
             _whisper_model = WhisperModel(
                 settings.whisper_model,
                 device=device,
                 compute_type=compute_type,
+                download_root=download_root,
             )
             _loaded_device = device
             _load_error = None

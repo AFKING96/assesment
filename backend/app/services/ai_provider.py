@@ -330,7 +330,7 @@ class ExternalAIProvider(AIProvider):
             }
         models_url = f"{settings.external_ai_base_url.rstrip('/')}/models"
         try:
-            async with httpx.AsyncClient(timeout=httpx.Timeout(2.5, connect=1.5)) as client:
+            async with httpx.AsyncClient(timeout=httpx.Timeout(3.5, connect=2.5)) as client:
                 resp = await client.get(
                     models_url,
                     headers={"Authorization": f"Bearer {settings.external_ai_api_key}"},

@@ -27,13 +27,6 @@ export class ApiError extends Error {
 }
 
 async function requestJson<T>(url: string, init?: RequestInit, timeoutMs = 15000): Promise<T> {
-  if (import.meta.env.PROD && !API_BASE) {
-    throw new ApiError(
-      'Production backend URL is not configured (VITE_API_BASE_URL is missing). Set VITE_API_BASE_URL to your deployed FastAPI HTTPS URL in Vercel.',
-      'offline',
-    )
-  }
-
   const controller = new AbortController()
   const timer = window.setTimeout(() => controller.abort(), timeoutMs)
 

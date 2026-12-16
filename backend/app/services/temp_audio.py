@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 import uuid
 from contextlib import contextmanager
-from typing import Iterator, Tuple
+from typing import Iterator, Optional, Tuple
 
 from fastapi import HTTPException, UploadFile
 
@@ -26,8 +26,23 @@ ALLOWED_AUDIO_MIME_PREFIXES = (
 )
 
 
+def get_ffmpeg_executable() -> Optional[str]:
+    system_ffmpeg = shutil.which("ffmpeg")
+    if system_ffmpeg:
+        return system_ffmpeg
+    try:
+        import imageio_ffmpeg
+
+        exe = imageio_ffmpeg.get_ffmpeg_exe()
+        if exe and os.path.exists(exe):
+            return exe
+    except Exception:
+        pass
+    return None
+
+
 def is_ffmpeg_available() -> bool:
-    return shutil.which("ffmpeg") is not None
+    return get_ffmpeg_executable() is not None
 
 
 def validate_upload_metadata(upload: UploadFile, content_length_bytes: int) -> None:
@@ -91,7 +106,8 @@ def temporary_wav_audio(upload: UploadFile) -> Iterator[Tuple[str, int]]:
             f.write(raw_bytes)
         _restrict_file_permissions(raw_path)
 
-        if not is_ffmpeg_available():
+        ffmpeg_bin = get_ffmpeg_executable()
+        if not ffmpeg_bin:
             raise HTTPException(
                 status_code=503,
                 detail="Audio transcoding tool (ffmpeg) is unavailable on the server.",
@@ -99,7 +115,7 @@ def temporary_wav_audio(upload: UploadFile) -> Iterator[Tuple[str, int]]:
 
         proc = subprocess.run(
             [
-                "ffmpeg",
+                ffmpeg_bin,
                 "-y",
                 "-i",
                 raw_path,
