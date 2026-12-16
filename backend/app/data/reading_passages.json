@@ -1,0 +1,186 @@
+{
+  "version": "1.0.0",
+  "note": "Independent training module. CEFR labels (A2, B1, B2) are training approximations, not official CEFR certification.",
+  "passages": [
+    {
+      "id": "READ-A2",
+      "level": "Basic (A2 approximation)",
+      "title": "The Neighborhood Community Garden",
+      "text": "Every Saturday morning, residents of Maple Street gather at a small community garden behind the local library. Three years ago, the lot was empty and covered with weeds. A retired teacher named Mrs. Alvarez asked the city council for permission to turn the space into a shared garden. Today, twenty families rent small wooden beds where they grow tomatoes, herbs, and sunflowers.\n\nEach member pays a small yearly fee of fifteen dollars to help buy soil, hoses, and shared tools. On the first Sunday of every month, gardeners bring extra vegetables to a wooden table near the gate so older neighbors who cannot garden can take fresh produce home for free. Many people say the garden has done more than provide healthy food; it has helped neighbors learn each other's names and build a friendlier street.",
+      "questions": [
+        {
+          "id": "READ-A2-Q1",
+          "skill": "Direct information",
+          "prompt": "Where is the community garden located?",
+          "options": [
+            "Next to the city council building",
+            "Behind the local library",
+            "In front of Mrs. Alvarez's house",
+            "Inside a public schoolyard"
+          ],
+          "correct_index": 1,
+          "explanation": "The passage states that residents gather 'at a small community garden behind the local library.'"
+        },
+        {
+          "id": "READ-A2-Q2",
+          "skill": "Basic comprehension",
+          "prompt": "Why do members pay a yearly fee of fifteen dollars?",
+          "options": [
+            "To pay Mrs. Alvarez for teaching gardening classes",
+            "To buy soil, hoses, and shared tools",
+            "To rent space inside the library",
+            "To hire workers to water the plants"
+          ],
+          "correct_index": 1,
+          "explanation": "The second paragraph explains that the fifteen-dollar yearly fee helps buy soil, hoses, and shared tools."
+        },
+        {
+          "id": "READ-A2-Q3",
+          "skill": "Simple vocabulary",
+          "prompt": "In the second paragraph, what does the word 'produce' mean?",
+          "options": [
+            "Garden tools",
+            "Fresh fruits and vegetables",
+            "Wooden flower beds",
+            "Monthly newsletters"
+          ],
+          "correct_index": 1,
+          "explanation": "In this context, 'fresh produce' refers to the extra vegetables gardeners leave on the table for neighbors."
+        },
+        {
+          "id": "READ-A2-Q4",
+          "skill": "Explicit meaning",
+          "prompt": "According to the passage, what extra benefit has the garden brought to Maple Street?",
+          "options": [
+            "It has lowered rent prices on the street",
+            "It has helped neighbors get to know each other",
+            "It has encouraged the city to build a new park",
+            "It has increased weekend traffic near the library"
+          ],
+          "correct_index": 1,
+          "explanation": "The final sentence states that the garden 'has helped neighbors learn each other's names and build a friendlier street.'"
+        }
+      ]
+    },
+    {
+      "id": "READ-B1",
+      "level": "Intermediate (B1 approximation)",
+      "title": "Why Short Breaks Improve Workplace Focus",
+      "text": "Many employees believe that working through lunch or staying glued to a screen for hours without stopping proves dedication. However, recent workplace studies suggest the opposite: continuous concentration without rest gradually reduces both accuracy and creative problem-solving. When the brain processes complex tasks for too long, attention naturally drifts, leading to small errors that take extra time to fix later.\n\nResearchers who tracked office teams across several industries found that brief, structured pauses—often called micro-breaks—can restore mental energy remarkably well. Stepping away from a desk for five minutes to stretch, drink water, or look out a window gives the brain's attention system a chance to reset. Interestingly, scrolling through social media during a break did not produce the same benefit, because reading rapid streams of notifications still demands cognitive effort. Teams that encouraged genuine screen-free breaks reported steadier focus throughout the afternoon and fewer end-of-day mistakes.",
+      "questions": [
+        {
+          "id": "READ-B1-Q1",
+          "skill": "Main idea",
+          "prompt": "What is the main idea of the passage?",
+          "options": [
+            "Employees should work fewer hours each week to avoid stress",
+            "Short, screen-free breaks help maintain focus and reduce mistakes",
+            "Social media is the fastest way to relax during a busy workday",
+            "Creative problem-solving only happens outside the office"
+          ],
+          "correct_index": 1,
+          "explanation": "The passage argues that brief, screen-free micro-breaks restore mental energy, keep focus steady, and reduce errors."
+        },
+        {
+          "id": "READ-B1-Q2",
+          "skill": "Supporting details",
+          "prompt": "Why did scrolling through social media fail to provide the same benefit as stretching or looking out a window?",
+          "options": [
+            "It usually takes much longer than five minutes",
+            "It is prohibited by most office managers",
+            "It still requires mental effort to process rapid notifications",
+            "It prevents employees from drinking enough water"
+          ],
+          "correct_index": 2,
+          "explanation": "The second paragraph notes that reading rapid streams of notifications still demands cognitive effort, so the brain does not reset."
+        },
+        {
+          "id": "READ-B1-Q3",
+          "skill": "Vocabulary in context",
+          "prompt": "In the first paragraph, the phrase 'glued to a screen' is closest in meaning to:",
+          "options": [
+            "Repairing a broken monitor",
+            "Staring continuously at a computer without stopping",
+            "Working only on visual design tasks",
+            "Sitting too close to a bright light"
+          ],
+          "correct_index": 1,
+          "explanation": "'Glued to a screen' is an idiom meaning staying focused on a screen continuously without taking a break."
+        },
+        {
+          "id": "READ-B1-Q4",
+          "skill": "Paragraph meaning",
+          "prompt": "What does the first paragraph imply about working nonstop for hours?",
+          "options": [
+            "It guarantees faster promotion in most companies",
+            "It can actually slow teams down by causing fixable mistakes",
+            "It is only harmful for workers in creative industries",
+            "It improves accuracy during the afternoon"
+          ],
+          "correct_index": 1,
+          "explanation": "The first paragraph explains that working too long without rest leads to small errors that take extra time to fix later."
+        }
+      ]
+    },
+    {
+      "id": "READ-B2",
+      "level": "Advanced (B2 approximation)",
+      "title": "The Paradox of Choice in Modern Customer Service",
+      "text": "For decades, organizations assumed that offering customers the widest possible array of options was an unambiguous advantage. Whether designing a software subscription, a mobile phone plan, or a self-service support menu, companies equated variety with empowerment. Yet behavioral economists have repeatedly documented a counterintuitive pattern: beyond a modest threshold, expanding choices often lowers customer satisfaction rather than raising it.\n\nWhen faced with too many nearly identical alternatives, people experience decision fatigue. Instead of feeling liberated, they worry about overlooking a marginally better option, which delays action and breeds post-decision regret. In customer support environments, this phenomenon appears when automated phone trees or help centers present dozens of overlapping categories. Users who cannot quickly map their problem to a clear path abandon the tool altogether and escalate to live agents, increasing wait times for everyone. Consequently, forward-thinking service teams are shifting away from exhaustive menus toward guided triage—asking two or three well-framed questions that narrow the field before presenting tailored solutions. Simplicity, it turns out, is not the absence of capability, but the disciplined curation of it.",
+      "questions": [
+        {
+          "id": "READ-B2-Q1",
+          "skill": "Inference",
+          "prompt": "What can be inferred about customers who abandon automated help centers with many overlapping categories?",
+          "options": [
+            "They prefer reading long technical manuals instead",
+            "They end up creating higher demand for live support agents",
+            "They rarely have genuine technical problems",
+            "They are more satisfied when given at least twenty options"
+          ],
+          "correct_index": 1,
+          "explanation": "The passage states that these users 'escalate to live agents, increasing wait times for everyone,' implying higher demand on live support."
+        },
+        {
+          "id": "READ-B2-Q2",
+          "skill": "Implied meaning",
+          "prompt": "What does the author mean by the final sentence: 'Simplicity, it turns out, is not the absence of capability, but the disciplined curation of it'?",
+          "options": [
+            "Companies should remove most of their product features to save money",
+            "Simple interfaces can still offer strong solutions when options are thoughtfully organized",
+            "Customers do not understand complex technology and need basic tools only",
+            "Automated menus should be replaced entirely by human receptionists"
+          ],
+          "correct_index": 1,
+          "explanation": "The sentence contrasts 'absence of capability' with 'disciplined curation,' meaning good design organizes rich capabilities into a clear, guided path."
+        },
+        {
+          "id": "READ-B2-Q3",
+          "skill": "Author's perspective",
+          "prompt": "How does the author view the traditional assumption that 'more variety equals empowerment'?",
+          "options": [
+            "As a proven rule that still works best in software pricing",
+            "As an outdated belief that overlooks psychological friction like decision fatigue",
+            "As a strategy that only fails in mobile phone plans",
+            "As an approach invented by behavioral economists"
+          ],
+          "correct_index": 1,
+          "explanation": "The author presents behavioral economics evidence showing that excessive choice causes decision fatigue and regret, contradicting the old assumption."
+        },
+        {
+          "id": "READ-B2-Q4",
+          "skill": "Complex vocabulary & ideas",
+          "prompt": "In the second paragraph, 'guided triage' refers to:",
+          "options": [
+            "Transferring every caller immediately to a senior manager",
+            "Using a few targeted questions to narrow down options into relevant solutions",
+            "Displaying all available help articles on a single page",
+            "Asking customers to rate their satisfaction before receiving help"
+          ],
+          "correct_index": 1,
+          "explanation": "The passage defines guided triage as 'asking two or three well-framed questions that narrow the field before presenting tailored solutions.'"
+        }
+      ]
+    }
+  ]
+}

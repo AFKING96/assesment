@@ -1,0 +1,192 @@
+{
+  "version": "1.0.0",
+  "description": "30 original speaking practice questions across 6 categories (5 per category).",
+  "categories": [
+    {
+      "id": "personality_opinions",
+      "name": "Personality & Personal Opinions",
+      "questions": [
+        {
+          "id": "PO-01",
+          "category": "personality_opinions",
+          "prompt": "What is one personal habit or daily routine that has had the biggest positive impact on your life, and why do you stick with it?"
+        },
+        {
+          "id": "PO-02",
+          "category": "personality_opinions",
+          "prompt": "Do you prefer working independently on a project or collaborating closely with a team? Explain how your personality fits that preference."
+        },
+        {
+          "id": "PO-03",
+          "category": "personality_opinions",
+          "prompt": "What is an opinion you used to hold strongly, but changed your mind about over time? What caused that shift?"
+        },
+        {
+          "id": "PO-04",
+          "category": "personality_opinions",
+          "prompt": "When you have to make an important decision, do you rely more on careful logic or on your intuition? Give an example of how that works for you."
+        },
+        {
+          "id": "PO-05",
+          "category": "personality_opinions",
+          "prompt": "What quality do you admire most in yourself, and what is one area of your personality you are actively trying to improve?"
+        }
+      ]
+    },
+    {
+      "id": "famous_hypothetical",
+      "name": "Famous People & Hypothetical Situations",
+      "questions": [
+        {
+          "id": "FH-01",
+          "category": "famous_hypothetical",
+          "prompt": "If you could invite any historical figure or well-known leader to a quiet dinner, who would you choose and what would you ask them?"
+        },
+        {
+          "id": "FH-02",
+          "category": "famous_hypothetical",
+          "prompt": "Imagine you were given the chance to shadow a world-famous artist, athlete, or inventor for one full day. Who would it be and what would you hope to learn?"
+        },
+        {
+          "id": "FH-03",
+          "category": "famous_hypothetical",
+          "prompt": "If you suddenly became famous overnight for something positive, how do you think your daily life and friendships would change?"
+        },
+        {
+          "id": "FH-04",
+          "category": "famous_hypothetical",
+          "prompt": "Who is a public figure or role model whose work ethic or mindset inspires you, and how do you apply their example to your own goals?"
+        },
+        {
+          "id": "FH-05",
+          "category": "famous_hypothetical",
+          "prompt": "Suppose a famous filmmaker wanted to make a documentary about your hometown or community. Which places and stories would you insist they include?"
+        }
+      ]
+    },
+    {
+      "id": "creative_thinking",
+      "name": "Creative Thinking & Imagination",
+      "questions": [
+        {
+          "id": "CT-01",
+          "category": "creative_thinking",
+          "prompt": "If visitors from another planet arrived tomorrow and asked you to explain what makes human beings unique, how would you describe humanity?"
+        },
+        {
+          "id": "CT-02",
+          "category": "creative_thinking",
+          "prompt": "Imagine a world where everyone had to spend one year living without the internet or smartphones. How would society adapt, and what might improve?"
+        },
+        {
+          "id": "CT-03",
+          "category": "creative_thinking",
+          "prompt": "If you could design a brand-new public holiday that everyone in the world would celebrate, what would it celebrate and what traditions would it have?"
+        },
+        {
+          "id": "CT-04",
+          "category": "creative_thinking",
+          "prompt": "Suppose you were asked to redesign a typical school classroom from scratch to make learning more engaging. What changes would you make and why?"
+        },
+        {
+          "id": "CT-05",
+          "category": "creative_thinking",
+          "prompt": "If you could add one completely new, harmless ability to everyday human life—such as never needing sleep or understanding all languages—which would you pick and how would you use it?"
+        }
+      ]
+    },
+    {
+      "id": "social_relationships",
+      "name": "Social Life & Relationships",
+      "questions": [
+        {
+          "id": "SR-01",
+          "category": "social_relationships",
+          "prompt": "What makes someone a genuinely good listener, and why is active listening so important in both friendships and professional life?"
+        },
+        {
+          "id": "SR-02",
+          "category": "social_relationships",
+          "prompt": "How do you stay connected with close friends or family members when busy schedules or long distances make it hard to meet in person?"
+        },
+        {
+          "id": "SR-03",
+          "category": "social_relationships",
+          "prompt": "Tell me about a time when you had a different point of view from someone you cared about. How did you handle the conversation?"
+        },
+        {
+          "id": "SR-04",
+          "category": "social_relationships",
+          "prompt": "Do you think it is easier or harder to build meaningful friendships today compared to ten years ago? Share your reasons."
+        },
+        {
+          "id": "SR-05",
+          "category": "social_relationships",
+          "prompt": "What is the best piece of advice a friend, mentor, or family member has ever given you, and how has it shaped your relationships?"
+        }
+      ]
+    },
+    {
+      "id": "situational_problem_solving",
+      "name": "Situational & Problem Solving",
+      "questions": [
+        {
+          "id": "SP-01",
+          "category": "situational_problem_solving",
+          "prompt": "Imagine you are leading a group project and two team members strongly disagree on how to proceed, delaying everyone's progress. What steps would you take to resolve the issue?"
+        },
+        {
+          "id": "SP-02",
+          "category": "situational_problem_solving",
+          "prompt": "Suppose you realize just hours before an important deadline that you made a mistake in your part of the work. How would you handle the situation?"
+        },
+        {
+          "id": "SP-03",
+          "category": "situational_problem_solving",
+          "prompt": "If a customer or colleague came to you feeling frustrated about a service delay that was not your fault, how would you respond to calm the situation and help them?"
+        },
+        {
+          "id": "SP-04",
+          "category": "situational_problem_solving",
+          "prompt": "Describe a situation where you had to juggle multiple urgent tasks at the same time. How did you decide what to prioritize first?"
+        },
+        {
+          "id": "SP-05",
+          "category": "situational_problem_solving",
+          "prompt": "Imagine you are traveling to an important meeting in an unfamiliar city and your transportation is suddenly canceled. How would you adapt your plan?"
+        }
+      ]
+    },
+    {
+      "id": "storytelling_experiences",
+      "name": "Storytelling & Experiences",
+      "questions": [
+        {
+          "id": "SE-01",
+          "category": "storytelling_experiences",
+          "prompt": "Tell me about a challenging goal you set for yourself and achieved. What obstacles did you face along the way?"
+        },
+        {
+          "id": "SE-02",
+          "category": "storytelling_experiences",
+          "prompt": "Describe an unexpected event or surprise that turned an ordinary day into a memory you still talk about."
+        },
+        {
+          "id": "SE-03",
+          "category": "storytelling_experiences",
+          "prompt": "Think of a mistake or setback you experienced in the past. What did it teach you, and how did it change the way you approach similar situations?"
+        },
+        {
+          "id": "SE-04",
+          "category": "storytelling_experiences",
+          "prompt": "Share a story about a time you stepped outside your comfort zone to try something new. How did you feel before and after?"
+        },
+        {
+          "id": "SE-05",
+          "category": "storytelling_experiences",
+          "prompt": "Tell me about a moment when someone's small act of kindness made a real difference in your day or perspective."
+        }
+      ]
+    }
+  ]
+}

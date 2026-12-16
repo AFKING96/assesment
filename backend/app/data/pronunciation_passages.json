@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "passages": [
+    {
+      "id": "PRON-01",
+      "title": "Clear Communication in Everyday Work",
+      "prep_seconds": 8,
+      "record_seconds": 60,
+      "text": "Effective communication depends on more than just choosing the right words. When people speak clearly, pause naturally between ideas, and maintain a steady pace, listeners can follow complex information without effort. In busy workplaces, taking a brief moment to organize your thoughts before speaking often prevents misunderstandings. Whether you are explaining a schedule change, answering a customer's question, or summarizing a project update, calm pronunciation and natural rhythm help build trust and keep conversations productive."
+    },
+    {
+      "id": "PRON-02",
+      "title": "Adapting to New Environments",
+      "prep_seconds": 8,
+      "record_seconds": 60,
+      "text": "Stepping into an unfamiliar environment always brings a mixture of curiosity and uncertainty. At first, everyday routines—such as navigating a new neighborhood, learning local customs, or collaborating with people from different backgrounds—can feel surprisingly demanding. Yet those small daily challenges gradually sharpen our awareness and patience. Over time, listening carefully, asking thoughtful questions, and staying open to fresh perspectives turn initial hesitation into genuine confidence."
+    }
+  ]
+}
