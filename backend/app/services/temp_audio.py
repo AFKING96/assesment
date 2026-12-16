@@ -7,6 +7,8 @@ import uuid
 from contextlib import contextmanager
 from typing import Iterator, Optional, Tuple
 
+import numpy as np
+import soundfile as sf
 from fastapi import HTTPException, UploadFile
 
 from app.config import get_settings
@@ -26,23 +28,54 @@ ALLOWED_AUDIO_MIME_PREFIXES = (
 )
 
 
-def get_ffmpeg_executable() -> Optional[str]:
-    system_ffmpeg = shutil.which("ffmpeg")
-    if system_ffmpeg:
-        return system_ffmpeg
+def _is_pyav_available() -> bool:
     try:
-        import imageio_ffmpeg
+        import av  # noqa: F401
 
-        exe = imageio_ffmpeg.get_ffmpeg_exe()
-        if exe and os.path.exists(exe):
-            return exe
-    except Exception:
-        pass
-    return None
+        return True
+    except ImportError:
+        return False
+
+
+def get_ffmpeg_executable() -> Optional[str]:
+    return shutil.which("ffmpeg")
 
 
 def is_ffmpeg_available() -> bool:
-    return get_ffmpeg_executable() is not None
+    return _is_pyav_available() or get_ffmpeg_executable() is not None
+
+
+def _transcode_with_pyav(raw_path: str, wav_path: str) -> bool:
+    try:
+        import av
+
+        resampler = av.AudioResampler(format="s16", layout="mono", rate=16000)
+        chunks = []
+        with av.open(raw_path) as container:
+            audio_streams = [s for s in container.streams if s.type == "audio"]
+            if not audio_streams:
+                return False
+            stream = audio_streams[0]
+            for frame in container.decode(stream):
+                for resampled in resampler.resample(frame):
+                    arr = resampled.to_ndarray()
+                    if arr.ndim > 1:
+                        arr = arr.reshape(-1)
+                    chunks.append(arr)
+            for resampled in resampler.resample(None):
+                arr = resampled.to_ndarray()
+                if arr.ndim > 1:
+                    arr = arr.reshape(-1)
+                chunks.append(arr)
+        if not chunks:
+            return False
+        pcm = np.concatenate(chunks).astype(np.int16, copy=False)
+        if len(pcm) == 0:
+            return False
+        sf.write(wav_path, pcm, 16000, subtype="PCM_16")
+        return os.path.exists(wav_path) and os.path.getsize(wav_path) >= 64
+    except Exception:
+        return False
 
 
 def validate_upload_metadata(upload: UploadFile, content_length_bytes: int) -> None:
@@ -87,7 +120,7 @@ def _secure_delete(path: str) -> None:
 def temporary_wav_audio(upload: UploadFile) -> Iterator[Tuple[str, int]]:
     """
     Saves an uploaded browser audio stream to a unique temporary file, converts it
-    to 16kHz mono 16-bit PCM WAV via ffmpeg, yields (wav_path, raw_byte_size),
+    to 16kHz mono 16-bit PCM WAV via PyAV (or ffmpeg fallback), yields (wav_path, raw_byte_size),
     and guarantees verified deletion of all temporary files on exit or error.
     """
     settings = get_settings()
@@ -106,34 +139,38 @@ def temporary_wav_audio(upload: UploadFile) -> Iterator[Tuple[str, int]]:
             f.write(raw_bytes)
         _restrict_file_permissions(raw_path)
 
-        ffmpeg_bin = get_ffmpeg_executable()
-        if not ffmpeg_bin:
-            raise HTTPException(
-                status_code=503,
-                detail="Audio transcoding tool (ffmpeg) is unavailable on the server.",
-            )
+        decoded = _transcode_with_pyav(raw_path, wav_path)
+        if not decoded:
+            ffmpeg_bin = get_ffmpeg_executable()
+            if ffmpeg_bin:
+                proc = subprocess.run(
+                    [
+                        ffmpeg_bin,
+                        "-y",
+                        "-i",
+                        raw_path,
+                        "-vn",
+                        "-acodec",
+                        "pcm_s16le",
+                        "-ar",
+                        "16000",
+                        "-ac",
+                        "1",
+                        wav_path,
+                    ],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    timeout=45,
+                    check=False,
+                )
+                decoded = proc.returncode == 0 and os.path.exists(wav_path) and os.path.getsize(wav_path) >= 64
+            elif not _is_pyav_available():
+                raise HTTPException(
+                    status_code=503,
+                    detail="Audio transcoding runtime (PyAV/FFmpeg) is unavailable on the server.",
+                )
 
-        proc = subprocess.run(
-            [
-                ffmpeg_bin,
-                "-y",
-                "-i",
-                raw_path,
-                "-vn",
-                "-acodec",
-                "pcm_s16le",
-                "-ar",
-                "16000",
-                "-ac",
-                "1",
-                wav_path,
-            ],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            timeout=45,
-            check=False,
-        )
-        if proc.returncode != 0 or not os.path.exists(wav_path) or os.path.getsize(wav_path) < 64:
+        if not decoded:
             raise HTTPException(
                 status_code=422,
                 detail="Uploaded audio could not be decoded. Please ensure your microphone captured valid audio.",
